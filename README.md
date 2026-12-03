@@ -7,6 +7,18 @@ NAGOMI adalah demo website promosi kost dan hunian dengan inspirasi desain Jepan
 - [nugra21.web.app](https://nugra21.web.app)
 - [nugra21.pages.dev](https://nugra21.pages.dev)
 
+## Repository dan demo
+
+- **Repository:** [NAGOMI di GitHub](https://github.com/Nugraa21/NAGOMI---Ruang-Tinggal-dengan-Sentuhan-Jepang)
+- **Live preview:** [Buka website](https://nugraa21.github.io/NAGOMI---Ruang-Tinggal-dengan-Sentuhan-Jepang/)
+
+Clone repository:
+
+```bash
+git clone https://github.com/Nugraa21/NAGOMI---Ruang-Tinggal-dengan-Sentuhan-Jepang.git
+cd NAGOMI---Ruang-Tinggal-dengan-Sentuhan-Jepang
+```
+
 > **Catatan:** Ini hanya prototype antarmuka. Informasi kamar, harga, lokasi, statistik, ketersediaan, dan cerita penghuni adalah konten contoh, bukan penawaran hunian sungguhan.
 
 ## Pratinjau
@@ -27,7 +39,9 @@ Interaksi berjalan di browser menggunakan data statis. Tidak ada backend, API, d
 
 - HTML5
 - CSS3
-- JavaScript tanpa framework
+- JavaScript tanpa framework untuk website utama
+- React dan Vite untuk versi alternatif di folder `react/`
+- Node.js built-in HTTP server untuk menjalankan website utama
 - SVG untuk ikon dan ilustrasi
 - Google Fonts dan foto Unsplash yang dimuat secara daring
 
@@ -43,7 +57,44 @@ python -m http.server 8000
 
 Kemudian kunjungi <http://localhost:8000>.
 
-Tidak diperlukan proses build atau instalasi package. Koneksi internet diperlukan untuk memuat font Google Fonts dan foto Unsplash.
+Untuk menjalankan server Node.js yang disertakan:
+
+```bash
+node server/index.js
+```
+
+Kemudian kunjungi <http://localhost:8080>. Server hanya menyajikan halaman utama dan folder `assets`.
+
+### Versi React
+
+Versi React adalah alternatif terpisah; website HTML/CSS/JavaScript di root tetap menjadi versi utama.
+
+```bash
+cd react
+npm install
+npm run dev
+```
+
+Vite akan menampilkan alamat lokalnya di terminal. Untuk membuat build produksi:
+
+```bash
+npm run build
+```
+
+Hasil build tersedia di `react/dist/`.
+
+### Menjalankan dengan Docker
+
+Dari folder root proyek, jalankan:
+
+```bash
+docker build -t nagomi .
+docker run --rm -p 8080:8080 nagomi
+```
+
+Lalu buka <http://localhost:8080>. Dockerfile menjalankan website utama menggunakan server Node.js; versi React tetap berada terpisah di folder `react/`.
+
+Untuk website utama, tidak diperlukan proses build atau instalasi package. Koneksi internet diperlukan untuk memuat font Google Fonts dan foto Unsplash.
 
 ## Struktur proyek
 
@@ -51,14 +102,31 @@ Tidak diperlukan proses build atau instalasi package. Koneksi internet diperluka
 .
 ├── index.html
 ├── README.md
-└── assets/
-    ├── code/
-    │   └── index.js
-    ├── img/
-    │   ├── nagomi-preview.png
-    │   └── ... ikon dan ilustrasi SVG
-    └── styles/
-        └── index.css
+├── LICENSE
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── assets/
+│   ├── code/
+│   │   └── index.js
+│   ├── img/
+│   │   ├── nagomi-preview.png
+│   │   └── ... ikon dan ilustrasi SVG
+│   └── styles/
+│       └── index.css
+├── server/
+│   └── index.js
+└── react/
+    ├── index.html
+    ├── package.json
+    ├── package-lock.json
+    ├── vite.config.js
+    └── src/
+        ├── App.jsx
+        ├── main.jsx
+        ├── styles.css
+        └── data/
+            └── rooms.js
 ```
 
 ## Lisensi dan hak cipta
@@ -83,12 +151,9 @@ Foto interior pada halaman dimuat langsung dari Unsplash, bukan disimpan sebagai
 - [Foto kamar Hinoki](https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a)
 - [Foto kamar Akari](https://images.unsplash.com/photo-1617104678098-de229db51175)
 
-Foto-foto tersebut digunakan melalui URL di `index.html` dan `assets/code/index.js`. Tautan dicantumkan agar sumbernya mudah diperiksa.
+Foto-foto tersebut digunakan melalui URL di `index.html`, `assets/code/index.js`, dan versi React di `react/src/App.jsx` serta `react/src/data/rooms.js`. Tautan dicantumkan agar sumbernya mudah diperiksa.
 
-## Publikasi dengan GitHub Pages
+## GitHub Pages
 
-1. Unggah folder proyek ke sebuah repository GitHub.
-2. Buka **Settings → Pages** pada repository.
-3. Pilih **Deploy from a branch**, lalu pilih branch utama (misalnya `main`) dan folder `/(root)`.
-4. Simpan pengaturan dan tunggu GitHub Pages menerbitkan situs.
+Demo website utama dipublikasikan di [GitHub Pages](https://nugraa21.github.io/NAGOMI---Ruang-Tinggal-dengan-Sentuhan-Jepang/). Versi React dapat dibangun secara terpisah dari folder `react/`; build Vite menggunakan path relatif agar dapat ditempatkan di subfolder.
 
