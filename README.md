@@ -2,6 +2,11 @@
 
 NAGOMI adalah demo website promosi kost dan hunian dengan inspirasi desain Jepang modern. Proyek ini dibuat untuk latihan dan eksplorasi UI/UX menggunakan HTML, CSS, dan JavaScript murni.
 
+**Dibuat oleh Nugra21 Ludang Prasetyo Nugroho**
+
+- [nugra21.web.app](https://nugra21.web.app)
+- [nugra21.pages.dev](https://nugra21.pages.dev)
+
 > **Catatan:** Ini hanya prototype antarmuka. Informasi kamar, harga, lokasi, statistik, ketersediaan, dan cerita penghuni adalah konten contoh, bukan penawaran hunian sungguhan.
 
 ## Pratinjau
@@ -60,7 +65,7 @@ Tidak diperlukan proses build atau instalasi package. Koneksi internet diperluka
 
 Kode proyek dan aset orisinal yang dibuat khusus untuk NAGOMI dilisensikan dengan **MIT License**. Kamu bebas menggunakan, menyalin, mengubah, dan membagikannya, termasuk untuk proyek komersial, selama menyertakan pemberitahuan hak cipta dan salinan lisensi. Lihat file [LICENSE](LICENSE).
 
-Hak cipta kode dan aset orisinal: **© 2026 NAGOMI Project Contributors**.
+Hak cipta kode dan aset orisinal: **© 2026 Nugra21 Ludang Prasetyo Nugroho**.
 
 Lisensi MIT **tidak mencakup materi pihak ketiga**:
 
